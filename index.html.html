@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta <!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de VIADO </title>
+
+<style>
+
+body{
+background:black;
+color:#00ff00;
+font-family:monospace;
+text-align:center;
+margin-top:100px;
+}
+
+#barra{
+width:60%;
+height:30px;
+border:2px solid #00ff00;
+margin:auto;
+}
+
+#progresso{
+height:100%;
+width:0%;
+background:#00ff00;
+}
+
+video{
+margin-top:30px;
+width:70%;
+display:none;
+border:4px solid red;
+}
+
+h1{
+font-size:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 id="titulo">INICIANDO DEETECTOR DE VIADO SCAN DO SISTEMA...</h1>
+
+<div id="barra">
+<div id="progresso"></div>
+</div>
+
+<p id="status">Verificando arquivos...</p>
+
+<video id="video" loop controls>
+<source src="danca.mp4.mp4" type="video/mp4">
+</video>
+
+<script>
+
+let progresso = 0;
+
+let barra = document.getElementById("progresso");
+
+let intervalo = setInterval(function(){
+
+progresso += 5;
+
+barra.style.width = progresso + "%";
+
+if(progresso == 30){
+document.getElementById("status").innerText = "Procurando arquivos suspeitos...";
+}
+
+if(progresso == 60){
+document.getElementById("status").innerText = "Reconhecimento facial ativo...";
+}
+
+if(progresso == 90){
+document.getElementById("status").innerText = "IDENTIDADE SUSPEITA ENCONTRADA...";
+}
+
+if(progresso >= 100){
+
+clearInterval(intervalo);
+
+document.getElementById("titulo").innerText = "😂 DANÇARINO DETECTADO 😂";
+document.getElementById("status").innerText = "Prova encontrada no sistema:";
+
+let video = document.getElementById("video");
+
+video.style.display = "block";
+
+video.play();
+
+}
+
+},200);
+
+</script>
+
+</body>
+</html>
